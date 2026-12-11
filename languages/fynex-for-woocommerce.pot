@@ -133,7 +133,7 @@ msgid "Saved key: not a secret key. It cannot take payments; paste a secret key 
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:83
-msgid "Saved key: not recognised. Paste a secret key (sk_test_… or sk_live_…); its prefix sets the mode."
+msgid "Older key format; it still works. Replace it with a secret key (sk_…) when convenient."
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:95
