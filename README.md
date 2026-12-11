@@ -43,8 +43,8 @@ entered on Fynex and never touch the store.
    stops working once your Fynex account goes live.
 
 The key goes in as a **secret** key: in the Fynex dashboard open **Developers → API keys → New secret key**
-(it is shown once). A publishable key (`pk_…`) does not work here; the older authorization token shown on
-the same page still does.
+(it is shown once). Use a test key (`sk_test_…`) to try it out and a live key (`sk_live_…`) to take real
+payments: the key decides the mode. A `pk_…` key is refused.
 
 **Allowed return hosts.** Fynex accepts any return address until your account lists allowed return hosts
 (Developers → Allowed return hosts). Once it lists any, it must include your store's exact host name

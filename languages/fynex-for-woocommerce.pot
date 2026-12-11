@@ -129,11 +129,11 @@ msgid "Saved key: live. Customers are charged."
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:82
-msgid "Saved key: publishable. It cannot take payments; paste a secret key."
+msgid "Saved key: not a secret key. It cannot take payments; paste a secret key (sk_…)."
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:83
-msgid "Saved key: older token format; its mode is set by the seller account in Fynex."
+msgid "Saved key: not recognised. Paste a secret key (sk_test_… or sk_live_…); its prefix sets the mode."
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:95
@@ -141,7 +141,7 @@ msgid "Test mode: no real payment is taken."
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:107
-msgid "That is a publishable key (pk_…), which cannot take payments. Paste a secret key (sk_test_… or sk_live_…) from Developers → API keys in the Fynex dashboard."
+msgid "That key starts with pk_ and cannot take payments. Paste a secret key (sk_test_… or sk_live_…) from Developers → API keys in the Fynex dashboard."
 msgstr ""
 
 #: includes/class-fynex-wc-gateway.php:135

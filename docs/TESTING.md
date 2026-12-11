@@ -9,7 +9,7 @@ credentials are sent separately and are never stored in this repository.
   HTTPS addresses).
 - A Fynex **test secret key** (`sk_test_…`): Fynex dashboard → Developers → API keys →
   New secret key (shown once). A test key takes demo payments; no real money moves.
-  A publishable key (`pk_…`) is refused by the settings screen.
+  The key decides the mode. A `pk_…` key is refused by the settings screen.
 - Fynex test card numbers: <https://docs.fynex.ai/payments-api/v1/docs/test-cards>.
 
 ## Set up

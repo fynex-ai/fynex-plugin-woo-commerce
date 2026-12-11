@@ -52,7 +52,7 @@ Fynex [Terms of Service](https://fynex.ai/legal/terms/) · [Privacy Policy](http
 
 1. In WordPress, go to **Plugins → Add New**, search for "Fynex for WooCommerce" (or upload the zip), then install and activate it. WooCommerce must be active.
 2. Go to **WooCommerce → Settings → Payments → Fynex**.
-3. In the Fynex dashboard open **Developers → API keys**, create a secret key (`sk_test_…` to test) and paste it here, then save. A publishable key (`pk_…`) does not work. The plugin registers your store's webhook address with Fynex and stores the signing secret it receives.
+3. In the Fynex dashboard open **Developers → API keys**, create a secret key (`sk_test_…` to test, `sk_live_…` for real payments; the key decides the mode) and paste it here, then save. The plugin registers your store's webhook address with Fynex and stores the signing secret it receives.
 4. Tick **Enable Fynex payments** and save.
 5. To go live, create a live secret key (`sk_live_…`) and paste it in place of the test key. The test key stops working once your Fynex account goes live.
 
