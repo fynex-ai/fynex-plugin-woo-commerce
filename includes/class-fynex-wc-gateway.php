@@ -80,7 +80,7 @@ final class Fynex_WC_Gateway extends WC_Payment_Gateway {
 			Fynex_WC_API_Client::MODE_DEMO        => __( 'Saved key: demo. No real money moves.', 'fynex-for-woocommerce' ),
 			Fynex_WC_API_Client::MODE_LIVE        => __( 'Saved key: live. Customers are charged.', 'fynex-for-woocommerce' ),
 			Fynex_WC_API_Client::MODE_PUBLISHABLE => __( 'Saved key: not a secret key. It cannot take payments; paste a secret key (sk_…).', 'fynex-for-woocommerce' ),
-			Fynex_WC_API_Client::MODE_UNKNOWN     => __( 'Older key format; it still works. Replace it with a secret key (sk_…) when convenient.', 'fynex-for-woocommerce' ),
+			Fynex_WC_API_Client::MODE_UNKNOWN     => __( 'Older key format: works only if it was in active use. Replace it with a secret key (sk_…).', 'fynex-for-woocommerce' ),
 		);
 		return '<strong>' . esc_html( $modes[ Fynex_WC_API_Client::token_mode( $token ) ] ) . '</strong> ' . esc_html( $help );
 	}
