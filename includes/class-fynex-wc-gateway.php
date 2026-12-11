@@ -79,8 +79,8 @@ final class Fynex_WC_Gateway extends WC_Payment_Gateway {
 		$modes = array(
 			Fynex_WC_API_Client::MODE_DEMO        => __( 'Saved key: demo. No real money moves.', 'fynex-for-woocommerce' ),
 			Fynex_WC_API_Client::MODE_LIVE        => __( 'Saved key: live. Customers are charged.', 'fynex-for-woocommerce' ),
-			Fynex_WC_API_Client::MODE_PUBLISHABLE => __( 'Saved key: publishable. It cannot take payments; paste a secret key.', 'fynex-for-woocommerce' ),
-			Fynex_WC_API_Client::MODE_UNKNOWN     => __( 'Saved key: older token format; its mode is set by the seller account in Fynex.', 'fynex-for-woocommerce' ),
+			Fynex_WC_API_Client::MODE_PUBLISHABLE => __( 'Saved key: not a secret key. It cannot take payments; paste a secret key (sk_…).', 'fynex-for-woocommerce' ),
+			Fynex_WC_API_Client::MODE_UNKNOWN     => __( 'Older key format: works only if it was in active use. Replace it with a secret key (sk_…).', 'fynex-for-woocommerce' ),
 		);
 		return '<strong>' . esc_html( $modes[ Fynex_WC_API_Client::token_mode( $token ) ] ) . '</strong> ' . esc_html( $help );
 	}
@@ -101,10 +101,9 @@ final class Fynex_WC_Gateway extends WC_Payment_Gateway {
 		$this->init_settings();
 		$submitted_token  = trim( (string) $this->get_option( 'api_token' ) );
 		$submitted_secret = trim( (string) $this->get_option( 'webhook_secret' ) );
-		// The dashboard offers publishable keys next to secret ones; a publishable key
-		// cannot create checkouts, so keep the key that was saved before.
+		// A pk_ key cannot create checkouts, so keep the key that was saved before.
 		if ( Fynex_WC_API_Client::MODE_PUBLISHABLE === Fynex_WC_API_Client::token_mode( $submitted_token ) ) {
-			$this->admin_error( __( 'That is a publishable key (pk_…), which cannot take payments. Paste a secret key (sk_test_… or sk_live_…) from Developers → API keys in the Fynex dashboard.', 'fynex-for-woocommerce' ) );
+			$this->admin_error( __( 'That key starts with pk_ and cannot take payments. Paste a secret key (sk_test_… or sk_live_…) from Developers → API keys in the Fynex dashboard.', 'fynex-for-woocommerce' ) );
 			$submitted_token = '';
 		}
 		if ( '' !== $submitted_token ) {
