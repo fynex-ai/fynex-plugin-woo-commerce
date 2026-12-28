@@ -18,6 +18,94 @@ final class CheckoutTest extends Fynex_Test_Case {
 		$this->assertSame( 'Bearer ' . self::TOKEN, $request['headers']['Authorization'] );
 	}
 
+	private function create_order_with_address(): WC_Order {
+		$order = $this->create_order();
+		$order->set_billing_address_1( ' 1 High Street ' );
+		$order->set_billing_address_2( 'Flat 2' );
+		$order->set_billing_city( 'London' );
+		$order->set_billing_postcode( 'SW1A 1AA' );
+		$order->set_billing_first_name( 'Ada' );
+		$order->set_billing_email( 'ada@example.org' );
+		$order->set_billing_phone( '+442071234567' );
+		$order->save();
+		return $order;
+	}
+
+	public function test_complete_billing_address_is_sent_without_other_personal_data(): void {
+		$this->start_checkout( $this->create_order_with_address() );
+
+		$this->assertSame(
+			array(
+				'billingAddress' => array(
+					'country'    => 'GB',
+					'line1'      => '1 High Street',
+					'line2'      => 'Flat 2',
+					'city'       => 'London',
+					'postalCode' => 'SW1A 1AA',
+				),
+			),
+			$this->requests_to( 'POST', '/checkout' )[0]['body']['customer']
+		);
+
+		$order = $this->create_order_with_address();
+		$order->set_billing_country( 'US' );
+		$order->set_billing_state( 'NY' );
+		$order->save();
+		$this->start_checkout( $order );
+
+		$this->assertSame( 'NY', $this->requests_to( 'POST', '/checkout' )[1]['body']['customer']['billingAddress']['state'] );
+	}
+
+	/**
+	 * @testWith ["country"]
+	 *           ["address_1"]
+	 *           ["city"]
+	 *           ["postcode"]
+	 */
+	public function test_incomplete_billing_address_is_not_sent( string $missing ): void {
+		$order = $this->create_order_with_address();
+		$order->{'set_billing_' . $missing}( ' ' );
+		$order->save();
+
+		$this->start_checkout( $order );
+
+		$body = $this->requests_to( 'POST', '/checkout' )[0]['body'];
+		$this->assertArrayNotHasKey( 'customer', $body );
+		$this->assertMatchesRegularExpression( '/^[A-Z]{2}$/', $body['countryCode'] );
+	}
+
+	public function test_refused_address_is_dropped_and_the_checkout_continues(): void {
+		$this->respond( 'POST', '/checkout', 422, array( 'error' => 'customer.billingAddress.state must be a valid 2-letter US state code (for example NY)' ) );
+
+		$this->start_checkout( $this->create_order_with_address() );
+
+		$requests = $this->requests_to( 'POST', '/checkout' );
+		$this->assertCount( 2, $requests );
+		$this->assertSame( $requests[0]['headers']['Idempotency-Key'], $requests[1]['headers']['Idempotency-Key'] );
+		$expected = $requests[0]['body'];
+		unset( $expected['customer'] );
+		$this->assertSame( $expected, $requests[1]['body'] );
+	}
+
+	/**
+	 * @testWith [422, 2]
+	 *           [400, 1]
+	 *           [409, 1]
+	 *           [500, 1]
+	 */
+	public function test_failed_checkout_with_an_address_is_repeated_only_after_422( int $status, int $expected_requests ): void {
+		$this->respond( 'POST', '/checkout', $status, array( 'error' => 'refused' ) );
+		$order = $this->create_order_with_address();
+
+		$result = $this->gateway()->process_payment( $order->get_id() );
+
+		$this->assertSame( 'failure', $result['result'] );
+		$this->assertCount( $expected_requests, $this->requests_to( 'POST', '/checkout' ) );
+		$notes = wc_get_order_notes( array( 'order_id' => $order->get_id() ) );
+		$this->assertCount( 1, $notes );
+		$this->assertStringContainsString( 'refused', $notes[0]->content );
+	}
+
 	public function test_redirect_keeps_the_cart_for_a_customer_who_comes_back(): void {
 		WC()->frontend_includes();
 		WC()->initialize_session();
@@ -58,6 +146,7 @@ final class CheckoutTest extends Fynex_Test_Case {
 
 		$this->assertSame( 'failure', $result['result'] );
 		$this->assertFalse( wc_get_order( $order->get_id() )->is_paid() );
+		$this->assertCount( 1, $this->requests_to( 'POST', '/checkout' ) );
 	}
 
 	public function test_fynex_reason_for_a_failed_checkout_goes_into_a_private_order_note(): void {

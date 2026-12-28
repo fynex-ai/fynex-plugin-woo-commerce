@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fynex for WooCommerce 1.0.0\n"
+"Project-Id-Version: Fynex for WooCommerce 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/fynex-ai/fynex-plugin-woo-commerce/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-12T18:50:01+00:00\n"
+"POT-Creation-Date: 2026-12-28T14:39:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: fynex-for-woocommerce\n"
@@ -140,116 +140,116 @@ msgstr ""
 msgid "Test mode: no real payment is taken."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:107
+#: includes/class-fynex-wc-gateway.php:106
 msgid "That key starts with pk_ and cannot take payments. Paste a secret key (sk_test_… or sk_live_…) from Developers → API keys in the Fynex dashboard."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:135
+#: includes/class-fynex-wc-gateway.php:134
 msgid "Fynex is not fully configured. Please contact the store administrator."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:142
+#: includes/class-fynex-wc-gateway.php:141
 msgid "This order is being updated. Please try again in a moment."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:163
+#: includes/class-fynex-wc-gateway.php:162
 msgid "Fynex supports amounts with up to two decimal places."
 msgstr ""
 
 #. translators: %s: order number
-#: includes/class-fynex-wc-gateway.php:179
+#: includes/class-fynex-wc-gateway.php:178
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:187
+#: includes/class-fynex-wc-gateway.php:194
 msgid "Fynex returned no checkout address."
 msgstr ""
 
 #. translators: %s: reason returned by Fynex
-#: includes/class-fynex-wc-gateway.php:191
+#: includes/class-fynex-wc-gateway.php:198
 #, php-format
 msgid "Fynex checkout session could not be created: %s"
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:192
+#: includes/class-fynex-wc-gateway.php:199
 msgid "Unable to start Fynex checkout. Please try again."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:206
+#: includes/class-fynex-wc-gateway.php:213
 msgid "Awaiting Fynex payment (demo key, no real money)."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:207
+#: includes/class-fynex-wc-gateway.php:214
 msgid "Awaiting Fynex payment."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:225
-#: includes/class-fynex-wc-gateway.php:288
+#: includes/class-fynex-wc-gateway.php:232
+#: includes/class-fynex-wc-gateway.php:295
 msgid "Fynex refund is unavailable."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:232
+#: includes/class-fynex-wc-gateway.php:239
 msgid "No Fynex payment is associated with this order."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:237
+#: includes/class-fynex-wc-gateway.php:244
 msgid "Refund amount must be greater than zero."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:244
+#: includes/class-fynex-wc-gateway.php:251
 msgid "This Fynex refund is already pending confirmation."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:246
+#: includes/class-fynex-wc-gateway.php:253
 msgid "Another Fynex refund is pending confirmation for this order."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:252
+#: includes/class-fynex-wc-gateway.php:259
 msgid "This order is being updated by a Fynex notification. Try the refund again in a moment."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:303
+#: includes/class-fynex-wc-gateway.php:310
 msgid "Fynex returned an invalid refund response."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:310
+#: includes/class-fynex-wc-gateway.php:317
 msgid "Fynex rejected this refund."
 msgstr ""
 
 #. translators: 1: Fynex refund ID, 2: refund amount
-#: includes/class-fynex-wc-gateway.php:337
+#: includes/class-fynex-wc-gateway.php:344
 #, php-format
 msgid "Fynex refunded %2$s (refund %1$s)."
 msgstr ""
 
 #. translators: 1: Fynex refund ID, 2: refund amount
-#: includes/class-fynex-wc-gateway.php:339
+#: includes/class-fynex-wc-gateway.php:346
 #, php-format
 msgid "Fynex accepted a refund of %2$s (refund %1$s). Fynex usually confirms it within minutes; this order gets a note if it fails."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:473
+#: includes/class-fynex-wc-gateway.php:497
 msgid "Fynex sends payment updates only to a public HTTPS address. Serve this store over HTTPS, then save the settings again."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:480
+#: includes/class-fynex-wc-gateway.php:504
 msgid "Fynex webhook could not be checked. Verify the API token and try saving again."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:495
+#: includes/class-fynex-wc-gateway.php:519
 msgid "The Fynex callback for this store exists but its signing secret is not stored here, and it could not be replaced. Paste the secret from the original registration, or delete the callback in Fynex and save again."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:503
+#: includes/class-fynex-wc-gateway.php:527
 msgid "Fynex webhook registration failed. The gateway remains disabled until a signing secret is configured."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:510
+#: includes/class-fynex-wc-gateway.php:534
 msgid "Fynex webhook replaced and its new signing secret saved."
 msgstr ""
 
-#: includes/class-fynex-wc-gateway.php:511
+#: includes/class-fynex-wc-gateway.php:535
 msgid "Fynex webhook registered and signing secret saved."
 msgstr ""
 
@@ -288,7 +288,7 @@ msgid "Fynex captured %1$s, but the order total is now %2$s. Review before fulfi
 msgstr ""
 
 #: includes/class-fynex-wc-plugin.php:40
-msgid "We use Fynex to take card payments. When you pay with Fynex, we send Fynex the order amount, currency, country, an order reference and description, and the addresses on this store you return to. We do not send your name, email address, phone number or postal address. You enter your card details on a page hosted by Fynex; they are not sent to or stored on this website."
+msgid "We use Fynex to take card payments. When you pay with Fynex, we send Fynex the order amount, currency, country, an order reference and description, and the addresses on this store you return to. If your billing address is complete, we also send it, so that you do not have to type it again. We do not send your name, email address or phone number. You enter your card details on a page hosted by Fynex; they are not sent to or stored on this website."
 msgstr ""
 
 #. translators: %s: link to the Fynex privacy policy
@@ -339,6 +339,6 @@ msgstr ""
 msgid "Fynex refund %s is still pending after 48 hours. Contact Fynex support before retrying."
 msgstr ""
 
-#: includes/class-fynex-wc-webhook.php:136
+#: includes/class-fynex-wc-webhook.php:142
 msgid "Fynex refund webhook did not match a submitted refund. Review before recording it in WooCommerce."
 msgstr ""

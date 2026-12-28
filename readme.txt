@@ -4,7 +4,7 @@ Tags: woocommerce, payments, payment gateway, hosted checkout, credit card
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,7 +39,7 @@ You need a Fynex seller account and a secret API key from the Fynex dashboard (D
 
 This plugin connects to the Fynex Payments API (`https://api.fynex.ai`), operated by Fynex, to take payments. It contacts Fynex only after you enter a Fynex API key, and only for the actions below.
 
-* **When a customer places an order with Fynex**, it creates a hosted checkout session. It sends the order amount and currency, a country code (the billing country, or the store's base country), a payment reference made of the order ID and a short hash of the store address, a description ("Order #123"), and the two addresses on your store the customer returns to. It does **not** send the customer's name, email address, phone number or postal address. The customer then enters their card details on the Fynex-hosted page; card data never passes through your store or this plugin.
+* **When a customer places an order with Fynex**, it creates a hosted checkout session. It sends the order amount and currency, a country code (the billing country, or the store's base country), a payment reference made of the order ID and a short hash of the store address, a description ("Order #123"), and the two addresses on your store the customer returns to. If the order's billing address has a country, street, city and postcode, it also sends that address (country, address lines, city, postcode and state), so the customer does not have to type it again; if Fynex does not accept the address, the session is created without it. It does **not** send the customer's name, email address or phone number. The customer then enters their card details on the Fynex-hosted page; card data never passes through your store or this plugin.
 * **When a customer returns, and periodically until the payment is final**, it reads that payment's status.
 * **When you save the settings**, it registers or checks your store's webhook address so Fynex can send payment and refund updates.
 * **When you refund an order from WooCommerce**, it sends the payment reference, the refund amount, and checks the refund's status until Fynex confirms it.
@@ -102,6 +102,10 @@ No. Card details are entered on the Fynex-hosted page. Your store keeps only the
 
 == Changelog ==
 
+= 1.1.0 =
+* The billing address from the order is passed to the Fynex payment page, so customers do not have to type it again. If it is incomplete or not accepted, the page asks for it as before.
+* The suggested privacy-policy text and the External services section now say that the billing address is sent. Please review your store's privacy policy.
+
 = 1.0.0 =
 * Fynex now appears in the Checkout block (it was never registered there before).
 * The basket is kept when a customer leaves the hosted page; a cancelled customer can pay again from the pay-for-order page.
@@ -120,6 +124,9 @@ No. Card details are entered on the Fynex-hosted page. Your store keeps only the
 See changelog.txt for the full history.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+The customer's billing address is now sent to Fynex. Please review your store's privacy policy.
 
 = 1.0.0 =
 The plugin folder changed from fynex-woo-commerce to fynex-for-woocommerce: deactivate and delete 0.1.0, then install 1.0.0. Settings and orders carry over.
