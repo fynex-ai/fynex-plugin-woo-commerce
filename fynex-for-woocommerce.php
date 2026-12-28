@@ -14,7 +14,7 @@
  * Text Domain: fynex-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 10.9
- * WC tested up to: 11.2
+ * WC tested up to: 11.4
  */
 
 defined( 'ABSPATH' ) || exit;
