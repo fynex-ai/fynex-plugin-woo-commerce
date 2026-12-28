@@ -76,4 +76,5 @@ Other notes:
   compare-and-swap on a single option row that `update_option()` cannot express) and
   the prefix delete in `uninstall.php`. Both are prepared or use `$wpdb->update/delete`.
 - No card data reaches the store. The checkout request carries amount, currency,
-  country, payment reference, description and return URLs only.
+  country, payment reference, description, return URLs and, when complete, the billing address.
+  Its values are never logged.

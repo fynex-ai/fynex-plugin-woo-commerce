@@ -3,7 +3,7 @@
  * Plugin Name: Fynex for WooCommerce
  * Plugin URI: https://fynex.ai/integrations/woocommerce
  * Description: Accept payments through Fynex hosted checkout without card data touching your WooCommerce store.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires at least: 6.9
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -14,12 +14,12 @@
  * Text Domain: fynex-for-woocommerce
  * Domain Path: /languages
  * WC requires at least: 10.9
- * WC tested up to: 11.2
+ * WC tested up to: 11.4
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FYNEX_WC_VERSION', '1.0.0' );
+define( 'FYNEX_WC_VERSION', '1.1.0' );
 define( 'FYNEX_WC_FILE', __FILE__ );
 define( 'FYNEX_WC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FYNEX_WC_URL', plugin_dir_url( __FILE__ ) );

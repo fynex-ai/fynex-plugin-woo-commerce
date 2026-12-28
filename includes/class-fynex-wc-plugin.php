@@ -37,7 +37,7 @@ final class Fynex_WC_Plugin {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$content = '<p>' . esc_html__( 'We use Fynex to take card payments. When you pay with Fynex, we send Fynex the order amount, currency, country, an order reference and description, and the addresses on this store you return to. We do not send your name, email address, phone number or postal address. You enter your card details on a page hosted by Fynex; they are not sent to or stored on this website.', 'fynex-for-woocommerce' ) . '</p>'
+		$content = '<p>' . esc_html__( 'We use Fynex to take card payments. When you pay with Fynex, we send Fynex the order amount, currency, country, an order reference and description, and the addresses on this store you return to. If your billing address is complete, we also send it, so that you do not have to type it again. We do not send your name, email address or phone number. You enter your card details on a page hosted by Fynex; they are not sent to or stored on this website.', 'fynex-for-woocommerce' ) . '</p>'
 			. '<p>' . sprintf(
 				/* translators: %s: link to the Fynex privacy policy */
 				esc_html__( 'Fynex processes your payment under its own privacy policy: %s', 'fynex-for-woocommerce' ),

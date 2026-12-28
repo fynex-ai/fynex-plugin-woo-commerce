@@ -1,5 +1,9 @@
 *** Fynex for WooCommerce Changelog ***
 
+2026-12-28 - version 1.1.0
+* Add - The billing address of the order is sent with the checkout request when country, street, city and postcode are all filled, so the Fynex payment page does not start empty. If Fynex refuses the request with 422, it is repeated once without the address.
+* Tweak - The suggested privacy-policy text and the readme say that the billing address is sent.
+
 2026-10-08 - version 1.0.0
 * Fix - Fynex is offered in the Checkout block. The Blocks integration was registered after WooCommerce had loaded Blocks, and its class redeclared a parent property in a way that would fatal.
 * Fix - The basket is no longer emptied when the customer is sent to the hosted page; WooCommerce empties it on the order-received page.

@@ -177,11 +177,19 @@ final class Fynex_WC_Gateway extends WC_Payment_Gateway {
 			/* translators: %s: order number */
 			'description'    => sprintf( __( 'Order #%s', 'fynex-for-woocommerce' ), $order->get_order_number() ),
 		);
+		$address = $this->billing_address( $order );
+		if ( isset( $address['country'], $address['line1'], $address['city'], $address['postalCode'] ) ) {
+			$request['customer'] = array( 'billingAddress' => $address );
+		}
 		$attempt = $this->prepare_payment_attempt( $order, md5( (string) wp_json_encode( $request ) ) );
 		$payload = array( 'externalOrderRef' => $attempt['payment_id'] ) + $request;
 
 		$client   = new Fynex_WC_API_Client( $this->api_token );
 		$response = $client->create_checkout( $payload, $attempt['idempotency_key'] );
+		if ( isset( $payload['customer'] ) && is_wp_error( $response ) && 422 === ( $response->get_error_data()['status'] ?? 0 ) ) {
+			unset( $payload['customer'] );
+			$response = $client->create_checkout( $payload, $attempt['idempotency_key'] );
+		}
 		if ( is_wp_error( $response ) || empty( $response['checkoutUrl'] ) || ! is_string( $response['checkoutUrl'] ) ) {
 			$reason = is_wp_error( $response ) ? $response->get_error_message() : __( 'Fynex returned no checkout address.', 'fynex-for-woocommerce' );
 			// Private note: Fynex's reason (an allowed-return-hosts mismatch, a disabled currency)
@@ -464,6 +472,23 @@ final class Fynex_WC_Gateway extends WC_Payment_Gateway {
 			$country = strtoupper( (string) WC()->countries->get_base_country() );
 		}
 		return $country;
+	}
+
+	private function billing_address( WC_Order $order ): array {
+		return array_filter(
+			array_map(
+				'trim',
+				array(
+					'country'    => $order->get_billing_country(),
+					'line1'      => $order->get_billing_address_1(),
+					'line2'      => $order->get_billing_address_2(),
+					'city'       => $order->get_billing_city(),
+					'postalCode' => $order->get_billing_postcode(),
+					'state'      => $order->get_billing_state(),
+				)
+			),
+			'strlen'
+		);
 	}
 
 	private function ensure_webhook_registration(): void {

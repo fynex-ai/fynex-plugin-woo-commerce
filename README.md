@@ -89,8 +89,9 @@ change WooCommerce already made.
 ## Privacy
 
 The checkout request carries the order amount, currency, country code, payment reference, a
-description ("Order #123") and the store URLs the customer returns to. It does not carry the
-customer's name, email, phone or address, and card data never passes through the store.
+description ("Order #123") and the store URLs the customer returns to. It also
+carries the order's billing address when country, street, city and postcode are all filled. It
+does not carry the customer's name, email or phone, and card data never passes through the store.
 Webhooks are inbound, signed, and carry payment and refund status only. Details are in
 [`readme.txt`](readme.txt) under *External services*; Fynex's
 [privacy policy](https://fynex.ai/legal/privacy-policy/).
